@@ -1,3 +1,5 @@
+"use client";
+
 // BUG: Reads localStorage directly during render.
 // localStorage doesn't exist on the server, so the server renders "unknown"
 // while the client renders the actual stored value — classic hydration mismatch.

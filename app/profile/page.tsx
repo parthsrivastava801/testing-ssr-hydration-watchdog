@@ -1,3 +1,5 @@
+"use client";
+
 // BUG: Uses suppressHydrationWarning to hide a Math.random() mismatch.
 // The random number differs between server and client, but the warning
 // is suppressed — the mismatch still exists, it's just silenced.

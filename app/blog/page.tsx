@@ -1,3 +1,5 @@
+"use client";
+
 // BUG: Renders new Date().toLocaleTimeString() directly in JSX.
 // The server timestamp and the client timestamp will always differ
 // because they execute at different moments — guaranteed hydration mismatch.

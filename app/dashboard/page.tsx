@@ -1,3 +1,5 @@
+"use client";
+
 // BUG: Reads window.innerWidth directly during render.
 // window doesn't exist on the server, so the server renders 0
 // while the client renders the actual viewport width — hydration mismatch.

@@ -22,8 +22,8 @@ import { chromium } from 'playwright';
 const CONFIG = {
   baseUrl:   'http://localhost:3000',
   framework: 'nextjs',          // nextjs | nuxt | remix | sveltekit | other
-  mode:      'scan',            // 'single' | 'scan'
-  singleUrl: '/',               // used in single mode — relative path or full URL
+  mode:      'single',          // 'single' | 'scan'
+  singleUrl: '/settings',       // used in single mode — relative path or full URL
   routes:    ['/', '/about', '/blog', '/dashboard', '/profile'], // populated by Claude in scan mode e.g. ['/', '/login']
   headless:  process.env.HEADLESS !== 'false',
   verbose:   process.env.VERBOSE === '1',

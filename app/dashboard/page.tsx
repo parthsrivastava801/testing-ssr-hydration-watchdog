@@ -4,8 +4,14 @@
 // window doesn't exist on the server, so the server renders 0
 // while the client renders the actual viewport width — hydration mismatch.
 
+import { useState, useEffect } from "react";
+
 export default function DashboardPage() {
-  const width = typeof window !== "undefined" ? window.innerWidth : 0;
+  const [width, setWidth] = useState(0);
+
+  useEffect(() => {
+    setWidth(window.innerWidth);
+  }, []);
 
   return (
     <main style={{ padding: "2rem" }}>

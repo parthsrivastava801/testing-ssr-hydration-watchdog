@@ -1,8 +1,5 @@
-"use client";
-
-// BUG: Renders new Date().toLocaleTimeString() directly in JSX.
-// The server timestamp and the client timestamp will always differ
-// because they execute at different moments — guaranteed hydration mismatch.
+// This is a Server Component.
+import { TimeDisplay } from "./TimeDisplay";
 
 export default function BlogPage() {
   const currentTime = new Date().toLocaleTimeString();
@@ -12,7 +9,7 @@ export default function BlogPage() {
       <h1>Blog</h1>
       <p>Latest articles and updates.</p>
       <p>
-        Rendered at: <strong>{currentTime}</strong>
+        Rendered at: <TimeDisplay currentTime={currentTime} />
       </p>
     </main>
   );

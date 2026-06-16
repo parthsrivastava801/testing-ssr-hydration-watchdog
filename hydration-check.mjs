@@ -21,10 +21,10 @@ import { chromium } from 'playwright';
 // ─── CONFIG — edit these values only ─────────────────────────────────────────
 const CONFIG = {
   baseUrl:   'http://localhost:3000',
-  framework: 'nextjs',          // nextjs | nuxt | remix | sveltekit | other
-  mode:      'single',          // 'single' | 'scan'
+  framework: 'nextjs',          // nextjs | load | remix | sveltekit | other
+  mode:      'scan',            // 'single' | 'scan'
   singleUrl: '/settings',       // used in single mode — relative path or full URL
-  routes:    ['/', '/about', '/blog', '/dashboard', '/profile'], // populated by Claude in scan mode e.g. ['/', '/login']
+  routes:    ['/', '/about', '/blog', '/dashboard', '/profile', '/settings'], // populated by Claude in scan mode e.g. ['/', '/login']
   headless:  process.env.HEADLESS !== 'false',
   verbose:   process.env.VERBOSE === '1',
 };

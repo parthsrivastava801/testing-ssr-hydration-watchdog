@@ -4,10 +4,14 @@
 // localStorage doesn't exist on the server, so the server renders "unknown"
 // while the client renders the actual stored value — classic hydration mismatch.
 
+import { useState, useEffect } from "react";
+
 export default function HomePage() {
-  const theme = typeof window !== "undefined"
-    ? localStorage.getItem("theme") || "light"
-    : "unknown";
+  const [theme, setTheme] = useState("unknown");
+
+  useEffect(() => {
+    setTheme(localStorage.getItem("theme") || "light");
+  }, []);
 
   return (
     <main style={{ padding: "2rem" }}>

@@ -1,5 +1,7 @@
 "use client";
 
+import { useState, useEffect } from "react";
+
 function ServerView() {
   return (
     <div>
@@ -19,7 +21,13 @@ function ClientView() {
 }
 
 export default function SettingsPage() {
-  if (typeof window === "undefined") {
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  if (!mounted) {
     return (
       <main style={{ padding: "2rem" }}>
         <h1>Settings</h1>
